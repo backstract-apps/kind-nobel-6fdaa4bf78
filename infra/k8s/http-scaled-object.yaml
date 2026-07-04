@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: kind-nobel-6fdaa4bf78-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-e688f9-coll-a2bc7a027b264adca67343604c46f170/ # e.g. /infallible-naveen-... kind-nobel-6fdaa4bf78/
+  scaleTargetRef:
+    name: kind-nobel-6fdaa4bf78-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: kind-nobel-6fdaa4bf78-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
